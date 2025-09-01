@@ -1,0 +1,264 @@
+:root {
+    --bg: #4f211c;
+    --card: #5f1010;
+    --text: #e8ebff;
+    --muted: #e08585;
+    --primary: #ff5b5b;
+    --ok: #2ecc71;
+    --border: #1c254d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.appbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: rgba(71, 22, 22, 0.8);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.logo {
+    width: 22px;
+    height: 22px;
+}
+
+.appbar h1 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.badge {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+main {
+    padding: 16px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    text-align: center;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.hero {
+    text-align: center;
+    padding: 28px 16px;
+}
+
+.xmas {
+    font-size: 40px;
+    margin: 6px 0 4px;
+    background: linear-gradient(90deg, #fff, #ffe680, #ffaaa5);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 8px 36px rgba(255, 255, 255, 0.08);
+}
+
+.hidden {
+    display: none;
+}
+
+.row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.grow {
+    flex: 1;
+}
+
+.actions {
+    display: flex;
+    text-align: center;
+    gap: 8px;
+    align-items: center;
+}
+
+.actions-center { 
+    justify-content: center; 
+}
+
+.form-row {
+    margin: 8px 0;
+    text-align: center;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #320e0e;
+    color: var(--text);
+}
+
+button {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #320e0e;
+    color: var(--text);
+    cursor: pointer;
+}
+
+button.primary {
+    background: var(--primary);
+    border-color: #3e49e6;
+    color: #fff;
+}
+
+button.ghost {
+    background: transparent;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.hero {
+  text-align: center;
+  padding: 28px 16px;
+}
+
+.hero-img-single {
+  display: block;
+  width: clamp(80px, 16vw, 140px); /* MEGET mindre: min 80px, max 140px */
+  height: auto;
+  margin: 8px auto 0;
+  border-radius: 12px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 24px rgba(0,0,0,.25));
+}
+
+@media (max-width: 720px) {
+    .hero-wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-img.left,
+    .hero-img.right {
+        display: none;
+    }
+}
+
+/* Centrer login */
+#loginView {
+    text-align: center;
+}
+
+#loginView .form-row {
+    max-width: 380px;
+    margin: 8px auto;
+}
+
+#loginView button {
+    margin: 6px auto 0;
+    display: inline-block;
+}
+
+/* Mindre tiles */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+@media (min-width: 640px) {
+    .grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+.tile {
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.tile h4 {
+    margin: 0 0 6px;
+    font-size: 14px;
+}
+
+.tile .small {
+    font-size: 11px;
+}
+
+.scanner {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-top: 12px;
+}
+
+#video {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    display: block;
+    background: #000;
+}
+
+#overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.foot {
+    padding: 20px 16px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+
+@media (min-width: 640px) {
+    .grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}

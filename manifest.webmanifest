@@ -1,0 +1,11 @@
+{
+  "name": "Nissejagt",
+  "short_name": "Nissejagt",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0b1026",
+  "theme_color": "#0b1026",
+  "icons": [
+    { "src": "assets/icons/icon.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

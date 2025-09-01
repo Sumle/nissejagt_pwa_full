@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nissejagt</title>
+    <meta name="theme-color" content="#0b1026">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/icon.png">
+    <link rel="apple-touch-icon" href="assets/icons/icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header class="appbar">
+        <div class="brand">
+            <img src="assets/logo.svg" alt="logo" class="logo">
+            <h1>Nissejagt</h1>
+        </div>
+        <div id="userBadge" class="badge">
+        </div>
+    </header>
+
+    <main id="content">
+        <section class="hero" id="hero">
+            <div class="hero-wrap">
+                <div class="hero-text">
+                    <h2 class="xmas">Glædelig jul!</h2>
+                    <p class="muted">
+                        En lille skattejagt med QR-koder.<br>
+                        Log ind, scan nisserne og følg med i din fremgang.
+                    </p>
+                </div>
+                <img class="hero-img-single" src="assets/images/nisserogjulemand.png" alt="Nisser og julemand" />
+            </div>
+        </section>
+        <section id="loginView" class="card">
+            <h3>Log ind</h3>
+            <div class="form-row">
+                <label>Navn</label>
+                <input id="nameInput" type="text" placeholder="Dit navn" autocomplete="name" />
+            </div>
+            <div class="form-row">
+                <label>Center og Afdeling</label>
+                <input id="centerInput" type="text" placeholder="Center og Afdeling" autocomplete="organization" />
+            </div>
+            <button id="loginBtn" class="primary">Log ind</button>
+        </section>
+        <section id="homeView" class="hidden">
+            <div class="row card">
+                <div class="grow">
+                    <h3 id="greeting">Hej — Glædelig jul!</h3>
+                    <p class="muted">Tryk <b>Start scanning</b> og peg kameraet på NISSE01..NISSE24.</p>
+                </div>
+                <div class="actions">
+                    <button id="logoutBtn" class="ghost">Log ud</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="progress">
+                    <div id="progressBar">
+                    </div>
+                </div>
+                <p id="progressText" class="muted">0/24</p>
+                <div class="actions actions-center">
+                    <button id="scanToggleBtn" class="primary">Start scanning</button>
+                    <button id="syncBtn" class="ghost">Synk nu</button>
+                </div>
+                <div id="scanner" class="scanner hidden">
+                    <video id="video" playsinline></video>
+                    <canvas id="overlay">
+                    </canvas>
+                    <p class="muted center">Hvis scanneren ikke starter, sørg for <b>HTTPS</b> eller brug
+                        <b>localhost</b> – og giv kamera-tilladelse.
+                    </p>
+                </div>
+            </div>
+            <div class="card">
+                <h4>Dine nisser</h4>
+                <div id="grid" class="grid">
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="foot muted">Lavet til Telehusets julefrokost</footer>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
